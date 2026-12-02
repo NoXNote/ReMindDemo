@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Re:Mind — We're Hull Here</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #ffffff;
+      background-color: #1408d4;
+      background-image:
+        radial-gradient(circle at 8% 82%, rgba(96, 245, 196, 0.24), transparent 36%),
+        radial-gradient(circle at 92% 14%, rgba(96, 245, 196, 0.12), transparent 32%),
+        linear-gradient(160deg, #190ae8 0%, #1206b8 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-swirl {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 70px 20px 50px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #80ffe4;
+      display: inline-block;
+      border-bottom: 5px solid #80ffe4;
+      padding-bottom: 6px;
+    }
+
+    .hero .subtitle {
+      margin: 16px 0 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .intro {
+      font-size: 18px;
+      margin: 0 0 30px;
+      color: #f3f4ff;
+    }
+
+    .qr-banner {
+      display: none;
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      background-color: #80ffe4;
+      color: #1206b8;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+
+    .card {
+      background-color: rgba(11, 4, 130, 0.45);
+
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #80ffe4;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card a {
+      color: #80ffe4;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .card a:hover {
+      color: #ffffff;
+    }
+
+    .brand-footer {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 20px 50px;
+      border-top: 1px solid rgba(96, 245, 196, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .brand-copy {
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .brand-copy strong {
+      color: #80ffe4;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 20px 30px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .brand-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="bg-swirl" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="brush-grain" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+    <g filter="url(#brush-grain)" fill="none" stroke="#80ffe4" stroke-linecap="round" opacity="0.55">
+      <path d="M -80 120 C 160 220, 260 540, 220 940" stroke-width="22" />
+      <path d="M -110 520 C 130 560, 260 720, 310 950" stroke-width="18" />
+    </g>
+  </svg>
+
+  <header class="hero">
+    <h1>Re:Mind</h1>
+    <p class="subtitle">We're Hull Here</p>
+  </header>
+
+  <main class="container">
+    <p class="intro">
+      Did you come here from a QR code? Within seconds, anyone with a device can access valuable resources.
+      Here are two studies that prove QR codes are a valuable tool in reaching people:
+    </p>
+
+    <div id="qr-banner" class="qr-banner">
+      You arrived via a QR code link.
+    </div>
+
+    <div class="card">
+      <h2>Project Care UK — Loades et al. (2025)</h2>
+      <p>
+        The researchers investigated an online psychological self-help intervention for UK adolescents aged 13–18.
+        Participants could access the study through QR codes or online links.
+      </p>
+      <p>
+        Of the 813 participants who consented to participate in the study, 695 reported their recruitment source.
+        Of these, 95.3% were recruited through wellbeing organisations, compared with only 2% through social media
+        (Loades et al., 2025).
+      </p>
+      <p>
+        <a href="https://doi.org/10.2196/72077" target="_blank" rel="noopener noreferrer">
+          https://doi.org/10.2196/72077
+        </a>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Measuring Loneliness in the UK (INTERACT2, 2025)</h2>
+      <p>
+        The second phase incorporated separate QR codes for Hull and East Riding, enabling residents to complete a
+        five-minute anonymous online questionnaire.
+      </p>
+      <p>
+        <a href="https://www.humber.nhs.uk/media/s4oda4jj/humber-teaching-nhsft_research-newsletter_issue-1-2025.pdf" target="_blank" rel="noopener noreferrer">
+          https://www.humber.nhs.uk/media/s4oda4jj/humber-teaching-nhsft_research-newsletter_issue-1-2025.pdf
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="brand-footer">
+    <div class="brand-copy">
+      <strong>Re:Mind — We're Hull Here</strong><br>
+      In support of mental health across Hull and East Riding<br>
+	  This is not an offical MindUK page. This is a mockup.
+    </div>
+
+    <div class="brand-logos">
+      <!-- Mind Scribble + Wordmark -->
+      <svg width="130" height="44" viewBox="0 0 180 60" fill="none" aria-label="Think">
+        <path d="M26 10 C12 18, 12 42, 28 48 C42 52, 52 36, 42 22 C32 10, 14 24, 18 38 C22 50, 44 46, 46 30 C48 16, 26 12, 22 28 C18 42, 36 52, 48 38" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="58" y="40" fill="#ffffff" font-family="Comic Sans MS, Chalkboard SE, sans-serif" font-size="30" font-weight="bold">think</text>
+      </svg>
+
+      <!-- World Mental Health Day Badge -->
+      <svg width="64" height="64" viewBox="0 0 100 100" aria-label="Hull Healthy Health Day">
+        <circle cx="50" cy="50" r="46" fill="#80ffe4" />
+        <defs>
+          <path id="topArc" d="M 16,50 A 34,34 0 1,1 84,50" />
+          <path id="bottomArc" d="M 16,50 A 34,34 0 1,0 84,50" />
+        </defs>
+        <text fill="#1408d4" font-size="9.5" font-weight="800" letter-spacing="1">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">HULL HEALTHY</textPath>
+        </text>
+        <text fill="#1408d4" font-size="9.5" font-weight="800" letter-spacing="1.2">
+          <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">HEALTH DAY</textPath>
+        </text>
+        <path d="M38 56 V44 C38 41 42 41 42 44 V50 M42 42 C42 39 46 39 46 42 V50 M46 42 C46 39 50 39 50 42 V50 M50 44 C50 41 54 41 54 44 V54 C54 61 48 65 42 65 C37 65 34 61 34 55 V49 C34 46 38 46 38 49" fill="none" stroke="#1408d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </footer>
+
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var source = params.get("source");
+    var banner = document.getElementById("qr-banner");
+
+    if (banner && (source === "qr" || window.location.hash === "#qr")) {
+      banner.style.display = "block";
+    }
+  </script>
+</body>
+</html>
