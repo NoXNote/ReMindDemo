@@ -16,14 +16,25 @@
       font-size: 16px;
       line-height: 1.6;
       color: #ffffff;
-      background-color: #1408d4;
+      background-color: #24358a;
       background-image:
-        radial-gradient(circle at 8% 82%, rgba(96, 245, 196, 0.24), transparent 36%),
-        radial-gradient(circle at 92% 14%, rgba(96, 245, 196, 0.12), transparent 32%),
-        linear-gradient(160deg, #190ae8 0%, #1206b8 100%);
+        radial-gradient(circle at 22% 10%, rgba(210, 255, 245, 0.34) 0%, rgba(128, 255, 228, 0.16) 28%, transparent 58%),
+        radial-gradient(ellipse 75% 55% at 78% 18%, rgba(108, 152, 255, 0.32), transparent 65%),
+        radial-gradient(ellipse 80% 60% at 15% 88%, rgba(128, 255, 228, 0.18), transparent 60%),
+        linear-gradient(155deg, #334cb8 0%, #24368c 52%, #192669 100%);
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .bg-swirl {
@@ -54,6 +65,7 @@
       display: inline-block;
       border-bottom: 5px solid #80ffe4;
       padding-bottom: 6px;
+      text-shadow: 0 2px 18px rgba(128, 255, 228, 0.25);
     }
 
     .hero .subtitle {
@@ -74,7 +86,7 @@
     .intro {
       font-size: 18px;
       margin: 0 0 30px;
-      color: #f3f4ff;
+      color: #f3f6ff;
     }
 
     .qr-banner {
@@ -82,14 +94,20 @@
       margin-bottom: 24px;
       padding: 12px 16px;
       background-color: #80ffe4;
-      color: #1206b8;
+      color: #192669;
       font-weight: 600;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     .card {
-      background-color: rgba(11, 4, 130, 0.45);
-
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(25, 38, 105, 0.42) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top-color: rgba(210, 255, 245, 0.34);
+      border-left-color: rgba(210, 255, 245, 0.26);
+      box-shadow: 0 10px 28px rgba(13, 21, 64, 0.22);
+      border-radius: 8px;
       padding: 20px 22px;
       margin-bottom: 20px;
     }
@@ -126,7 +144,7 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 24px 20px 50px;
-      border-top: 1px solid rgba(96, 245, 196, 0.35);
+      border-top: 1px solid rgba(210, 255, 245, 0.28);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -172,14 +190,15 @@
 <body>
   <svg class="bg-swirl" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <filter id="brush-grain" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="brush-grain" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        <feGaussianBlur stdDeviation="2.5" />
       </filter>
     </defs>
-    <g filter="url(#brush-grain)" fill="none" stroke="#80ffe4" stroke-linecap="round" opacity="0.55">
-      <path d="M -80 120 C 160 220, 260 540, 220 940" stroke-width="22" />
-      <path d="M -110 520 C 130 560, 260 720, 310 950" stroke-width="18" />
+    <g filter="url(#brush-grain)" fill="none" stroke="#a6ffec" stroke-linecap="round" opacity="0.34">
+      <path d="M -80 120 C 160 220, 260 540, 220 940" stroke-width="26" />
+      <path d="M -110 520 C 130 560, 260 720, 310 950" stroke-width="20" />
     </g>
   </svg>
 
@@ -251,13 +270,13 @@
           <path id="topArc" d="M 16,50 A 34,34 0 1,1 84,50" />
           <path id="bottomArc" d="M 16,50 A 34,34 0 1,0 84,50" />
         </defs>
-        <text fill="#1408d4" font-size="9.5" font-weight="800" letter-spacing="1">
+        <text fill="#192669" font-size="9.5" font-weight="800" letter-spacing="1">
           <textPath href="#topArc" startOffset="50%" text-anchor="middle">HULL HEALTHY</textPath>
         </text>
-        <text fill="#1408d4" font-size="9.5" font-weight="800" letter-spacing="1.2">
+        <text fill="#192669" font-size="9.5" font-weight="800" letter-spacing="1.2">
           <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">HEALTH DAY</textPath>
         </text>
-        <path d="M38 56 V44 C38 41 42 41 42 44 V50 M42 42 C42 39 46 39 46 42 V50 M46 42 C46 39 50 39 50 42 V50 M50 44 C50 41 54 41 54 44 V54 C54 61 48 65 42 65 C37 65 34 61 34 55 V49 C34 46 38 46 38 49" fill="none" stroke="#1408d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M38 56 V44 C38 41 42 41 42 44 V50 M42 42 C42 39 46 39 46 42 V50 M46 42 C46 39 50 39 50 42 V50 M50 44 C50 41 54 41 54 44 V54 C54 61 48 65 42 65 C37 65 34 61 34 55 V49 C34 46 38 46 38 49" fill="none" stroke="#192669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
   </footer>
